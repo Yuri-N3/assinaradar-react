@@ -1,0 +1,74 @@
+[
+  {
+    "id": "1",
+    "name": "Spotify",
+    "category": "Entretenimento",
+    "amount": 21.9,
+    "currency": "BRL",
+    "period": "monthly",
+    "due": "2027-01-05",
+    "active": true,
+    "color": "#417d4f",
+    "note": "Plano individual para ouvir música no dia a dia."
+  },
+  {
+    "id": "2",
+    "name": "Netflix",
+    "category": "Entretenimento",
+    "amount": 39.9,
+    "currency": "BRL",
+    "period": "monthly",
+    "due": "2027-01-12",
+    "active": true,
+    "color": "#a84940",
+    "note": "Filmes e séries para o fim de semana."
+  },
+  {
+    "id": "3",
+    "name": "iCloud+",
+    "category": "Armazenamento",
+    "amount": 14.9,
+    "currency": "BRL",
+    "period": "monthly",
+    "due": "2027-01-09",
+    "active": true,
+    "color": "#527ca1",
+    "note": "Backup de fotos e documentos pessoais."
+  },
+  {
+    "id": "4",
+    "name": "Notion",
+    "category": "Produtividade",
+    "amount": 10,
+    "currency": "USD",
+    "period": "monthly",
+    "due": "2027-01-16",
+    "active": true,
+    "color": "#4e5553",
+    "note": "Organização dos projetos e das anotações."
+  },
+  {
+    "id": "5",
+    "name": "Duolingo",
+    "category": "Educação",
+    "amount": 239.9,
+    "currency": "BRL",
+    "period": "annual",
+    "due": "2027-03-20",
+    "active": true,
+    "color": "#819341",
+    "note": "Plano anual para praticar inglês."
+  },
+  {
+    "id": "6",
+    "name": "Canva",
+    "category": "Produtividade",
+    "amount": 34.9,
+    "currency": "BRL",
+    "period": "monthly",
+    "due": "2027-01-22",
+    "active": false,
+    "color": "#508b85",
+    "note": "Plano pausado enquanto não há novos projetos."
+  }
+]
