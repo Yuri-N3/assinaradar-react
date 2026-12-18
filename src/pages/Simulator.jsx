@@ -12,6 +12,7 @@ import {
   Tooltip,
 } from "../components/UI";
 import { money, totals, savings } from "../lib/money";
+import { matchesSearch } from "../lib/search";
 
 export default function Simulator() {
   const { items, quotes } = useSubscriptions();
@@ -25,9 +26,7 @@ export default function Simulator() {
     valid = selected.filter((id) => active.some((i) => i.id === id));
   const saved = savings(items, valid, quotes.rates),
     total = totals(items, quotes.rates);
-  const filtered = active.filter((i) =>
-    (i.name + " " + i.category).toLowerCase().includes(query.toLowerCase()),
-  );
+  const filtered = active.filter((i) => matchesSearch(i, query));
   function toggle(id) {
     setSelected((current) =>
       current.includes(id) ? current.filter((x) => x !== id) : [...current, id],

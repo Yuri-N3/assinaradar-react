@@ -4,6 +4,18 @@ import { MemoryRouter } from "react-router";
 import { it, expect, vi } from "vitest";
 import App from "../src/App";
 const key = "assinaradar-mvp3-v1";
+it("busca por categoria sem acento e mostra a data cadastrada", async () => {
+  mount("/assinaturas");
+  await screen.findByRole("heading", { name: "Cada serviço no seu lugar." });
+  await userEvent.type(screen.getByRole("searchbox"), "educacao");
+  expect(
+    screen.getByRole("link", { name: "Duolingo", exact: true }),
+  ).toBeInTheDocument();
+  expect(screen.getByText("20/03/2027")).toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: "Spotify", exact: true }),
+  ).not.toBeInTheDocument();
+});
 function mount(path = "/") {
   return render(
     <MemoryRouter initialEntries={[path]}>

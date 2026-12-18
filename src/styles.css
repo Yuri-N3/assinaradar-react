@@ -478,6 +478,12 @@ h2 {
   font-size: 10px;
   color: #667c5d;
 }
+.charge-date {
+  color: #607256;
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
 .filters {
   display: flex;
   gap: 12px;

@@ -63,6 +63,8 @@ Os valores convertidos são arredondados em centavos; planos anuais são dividid
 
 ## Experiência de uso
 
+A busca por nome ou categoria aceita palavras com ou sem acento e ignora diferenças entre maiúsculas e minúsculas. Os cartões exibem a data de cobrança cadastrada, permitindo entender a ordenação por data sem abrir cada plano. Em planos pausados, o rótulo indica apenas a data registrada.
+
 Layout responsivo, navegação por teclado, link para pular ao conteúdo, campos rotulados, modal nativo com foco, indicadores de carregamento, mensagens de sucesso e erro, resultados vazios, tooltips e suporte a movimento reduzido. O formulário mostra o valor original à esquerda e sua prévia em reais à direita.
 
 ## Estrutura

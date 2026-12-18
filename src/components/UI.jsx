@@ -1,7 +1,7 @@
 import { useEffect, useRef, useId, useState } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight, Search, X, Info, LoaderCircle } from "lucide-react";
-import { money, converted } from "../lib/money";
+import { money, converted, dateLabel } from "../lib/money";
 
 export function Button({
   children,
@@ -156,6 +156,10 @@ export function SubscriptionCard({ item, rates, selected, onSelect }) {
           <small>{item.period === "annual" ? "por ano" : "por mês"}</small>
         </div>
       </div>
+      <p className="charge-date">
+        {item.active ? "Próxima cobrança prevista" : "Data cadastrada"}:{" "}
+        <time dateTime={item.due}>{dateLabel(item.due)}</time>
+      </p>
       {onSelect ? (
         <label className="select-service">
           <input

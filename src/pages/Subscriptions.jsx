@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { Plus } from "lucide-react";
+import { matchesSearch } from "../lib/search";
 import { useSubscriptions } from "../context/Subscriptions";
 import {
   PageHeader,
@@ -23,9 +24,7 @@ export default function Subscriptions() {
   const filtered = items
     .filter(
       (item) =>
-        (item.name + " " + item.category)
-          .toLocaleLowerCase("pt-BR")
-          .includes(query.toLocaleLowerCase("pt-BR")) &&
+        matchesSearch(item, query) &&
         (status === "all" || item.active === (status === "active")),
     )
     .sort((a, b) =>
