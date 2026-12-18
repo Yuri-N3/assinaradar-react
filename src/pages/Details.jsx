@@ -226,7 +226,11 @@ function Editor({ item }) {
           <StatCard
             label="Equivalente mensal"
             value={money(monthly(sample, quotes.rates))}
-          detail={values.period === "annual" ? "Plano anual dividido por 12" : "Valor mensal convertido em reais"}
+            detail={
+              values.period === "annual"
+                ? "Plano anual dividido por 12"
+                : "Valor mensal convertido em reais"
+            }
           />
           <Feedback>
             Conversão fictícia para demonstração. Não inclui taxas, impostos ou

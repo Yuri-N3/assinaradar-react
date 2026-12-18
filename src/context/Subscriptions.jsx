@@ -48,8 +48,13 @@ export function SubscriptionsProvider({ children }) {
     setNotice("Assinatura excluída.");
   }
   async function reset() {
-    await repository.reset();
-    await load();
+    const [restored, rates] = await Promise.all([
+      repository.reset(),
+      repository.quotes(),
+    ]);
+    setItems(restored);
+    setQuotes(rates);
+    setError("");
     setNotice("Dados de exemplo restaurados.");
   }
   return (

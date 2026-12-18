@@ -574,6 +574,27 @@ select {
   vertical-align: middle;
   color: #809174;
 }
+.tooltip-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 3px;
+  border: 0;
+  border-radius: 50%;
+  color: #566d49;
+  background: transparent;
+}
+.subscription-card h2,
+.page-header h1,
+.live-preview h2 {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.subscription-card h2 a svg {
+  flex-shrink: 0;
+}
 .tooltip [role="tooltip"] {
   display: none;
   position: absolute;
@@ -590,8 +611,7 @@ select {
   font-weight: 400;
   letter-spacing: 0;
 }
-.tooltip:hover [role="tooltip"],
-.tooltip:focus [role="tooltip"] {
+.tooltip.is-open [role="tooltip"] {
   display: block;
 }
 .select-service {

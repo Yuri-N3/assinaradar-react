@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useId, useState } from "react";
 import { Link } from "react-router";
 import { ArrowUpRight, Search, X, Info, LoaderCircle } from "lucide-react";
 import { money, converted } from "../lib/money";
@@ -73,10 +73,30 @@ export function SearchField({ value, onChange }) {
   );
 }
 export function Tooltip({ text }) {
+  const id = useId();
+  const [open, setOpen] = useState(false);
   return (
-    <span className="tooltip" tabIndex={0} aria-label={text}>
-      <Info size={15} />
-      <span role="tooltip">{text}</span>
+    <span className={`tooltip ${open ? "is-open" : ""}`}>
+      <button
+        type="button"
+        className="tooltip-trigger"
+        aria-label="Mais informações"
+        aria-describedby={id}
+        aria-expanded={open}
+        onFocus={() => setOpen(true)}
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onClick={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+        }}
+      >
+        <Info size={15} />
+      </button>
+      <span id={id} role="tooltip">
+        {text}
+      </span>
     </span>
   );
 }
@@ -140,6 +160,7 @@ export function SubscriptionCard({ item, rates, selected, onSelect }) {
         <label className="select-service">
           <input
             type="checkbox"
+            aria-label={`Simular cancelamento de ${item.name}`}
             checked={selected}
             onChange={() => onSelect(item.id)}
             disabled={!item.active}
@@ -147,7 +168,11 @@ export function SubscriptionCard({ item, rates, selected, onSelect }) {
           Simular cancelamento
         </label>
       ) : (
-        <Link className="card-link" to={`/assinaturas/${item.id}`}>
+        <Link
+          className="card-link"
+          to={`/assinaturas/${item.id}`}
+          aria-label={`Ver detalhes de ${item.name}`}
+        >
           Ver detalhes <ArrowUpRight size={16} />
         </Link>
       )}
@@ -164,6 +189,7 @@ export function ConfirmDialog({
   error,
 }) {
   const ref = useRef(null);
+  const titleId = useId();
   useEffect(() => {
     if (open && !ref.current.open) ref.current.showModal();
     if (!open && ref.current.open) ref.current.close();
@@ -175,10 +201,10 @@ export function ConfirmDialog({
         e.preventDefault();
         if (!busy) onClose();
       }}
-      aria-labelledby="confirm-title"
+      aria-labelledby={titleId}
     >
       <div className="dialog-title">
-        <h2 id="confirm-title">{title}</h2>
+        <h2 id={titleId}>{title}</h2>
         <button
           className="icon-button"
           aria-label="Fechar confirmação"

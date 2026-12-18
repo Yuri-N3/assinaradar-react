@@ -23,8 +23,24 @@ export function savings(items, selected, rates) {
   );
 }
 export function validate(item) {
-  if (!item.name?.trim()) throw new Error("Informe o nome do serviço.");
-  if (!item.category?.trim()) throw new Error("Informe uma categoria.");
+  if (
+    !item ||
+    typeof item.name !== "string" ||
+    !item.name.trim() ||
+    item.name.trim().length > 100
+  )
+    throw new Error("Informe um nome de serviço com até 100 caracteres.");
+  if (
+    typeof item.category !== "string" ||
+    !item.category.trim() ||
+    item.category.trim().length > 50
+  )
+    throw new Error("Informe uma categoria com até 50 caracteres.");
+  if (
+    item.note != null &&
+    (typeof item.note !== "string" || item.note.length > 500)
+  )
+    throw new Error("As anotações devem ter até 500 caracteres.");
   if (
     !Number.isFinite(item.amount) ||
     item.amount <= 0 ||
@@ -45,5 +61,10 @@ export function validate(item) {
   )
     throw new Error("Informe uma data válida.");
   if (typeof item.active !== "boolean") throw new Error("Situação inválida.");
-  return { ...item, name: item.name.trim(), category: item.category.trim() };
+  return {
+    ...item,
+    name: item.name.trim(),
+    category: item.category.trim(),
+    note: item.note ?? "",
+  };
 }

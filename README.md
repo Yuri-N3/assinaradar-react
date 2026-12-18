@@ -4,7 +4,7 @@ Painel para organizar assinaturas digitais, comparar valores em reais e simular 
 
 ## Executar
 
-Requer Node.js 22.12 ou superior e pnpm 11.
+Requer Node.js 24 LTS (24.15 ou superior) e pnpm 11.
 
 ```sh
 npm install -g pnpm@11
@@ -74,7 +74,13 @@ src/data/         Dados JSON de demonstração
 src/lib/          Cálculos e validação
 src/pages/        Páginas e fluxos
 src/services/     Operações locais assíncronas
-tests/            Testes das regras de cálculo e validação
+tests/            Testes de cálculo, persistência e integração React
 ```
 
 Referências: [React](https://react.dev/) e [React Router](https://reactrouter.com/start/declarative/routing).
+
+## Verificações automatizadas
+
+`pnpm test` executa os testes de regras de negócio e os testes de integração React. Estes cobrem navegação, cadastro, edição, exclusão com confirmação, filtros, simulação mensal/anual, página 404, recuperação de dados corrompidos, falhas de armazenamento e tooltips por teclado. As operações de teste usam armazenamento isolado e não modificam os dados do navegador usado para demonstração.
+
+Para executar separadamente, use `pnpm test:unit` ou `pnpm test:integration`. O teste com DOM simulado complementa, mas não substitui, a conferência visual no navegador.

@@ -5,13 +5,20 @@ import { validate } from "../lib/money";
 const key = "assinaradar-mvp3-v1";
 const delay = () => new Promise((resolve) => setTimeout(resolve, 280));
 function read() {
-  const stored = localStorage.getItem(key);
+  let stored;
+  try {
+    stored = localStorage.getItem(key);
+  } catch {
+    throw new Error(
+      "O armazenamento deste navegador está bloqueado. Permita o armazenamento local e tente novamente.",
+    );
+  }
   if (!stored) return structuredClone(initial);
   try {
     const items = JSON.parse(stored);
     if (
       !Array.isArray(items) ||
-      items.some((item) => !item.id) ||
+      items.some((item) => !item || typeof item.id !== "string" || !item.id) ||
       new Set(items.map((item) => item.id)).size !== items.length
     )
       throw new Error();

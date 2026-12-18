@@ -32,8 +32,7 @@ export default function Dashboard() {
         title={
           <>
             Suas assinaturas.
-            <br />
-            <em>Tudo sob controle.</em>
+            <br /> <em>Tudo sob controle.</em>
           </>
         }
         description="Enxergue seus gastos, encontre oportunidades e escolha o que fica."
