@@ -146,17 +146,19 @@ it("useParams abre detalhes e useNavigate envia plano ao simulador", async () =>
   ).toBeChecked();
   expect(screen.getAllByRole("article")[0]).toHaveTextContent("R$ 52,00");
 });
-it.each(["/endereco-inexistente", "/assinaturas/id-inexistente"])(
+it.each(["/endereco-inexistente", "/assinaturas/id-inexistente", "/simulador/erro"])(
   "retorna 404 em %s",
   async (path) => {
     mount(path);
     await screen.findByRole("heading", {
       name: "404. Este caminho não existe.",
     });
+    expect(document.title).toBe("Página não encontrada · AssinaRadar");
     await userEvent.click(
       screen.getByRole("link", { name: "Ver minhas assinaturas" }),
     );
     await screen.findByRole("heading", { name: "Cada serviço no seu lugar." });
+    expect(document.title).toBe("Assinaturas · AssinaRadar");
   },
 );
 it("dados corrompidos podem ser recuperados com confirmação", async () => {

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { NavLink, Outlet, useLocation } from "react-router";
+import { NavLink, Outlet, useLocation, useMatch } from "react-router";
 import {
   Radar,
   LayoutDashboard,
@@ -12,20 +12,29 @@ import { Feedback } from "./UI";
 
 export default function Layout() {
   const location = useLocation();
-  const { notice } = useSubscriptions();
+  const { notice, items, loading, error } = useSubscriptions();
   const main = useRef(null);
-  const title = location.pathname.startsWith("/simulador")
-    ? "Simulador"
-    : location.pathname.startsWith("/assinaturas")
-      ? "Assinaturas"
-      : location.pathname === "/"
-        ? "Visão geral"
-        : "Página não encontrada";
+  const simulator = useMatch("/simulador");
+  const list = useMatch("/assinaturas");
+  const create = useMatch("/assinaturas/nova");
+  const detail = useMatch("/assinaturas/:id");
+  let title = "Página não encontrada";
+  if (location.pathname === "/") title = "Visão geral";
+  else if (simulator) title = "Simulador";
+  else if (create) title = "Nova assinatura";
+  else if (list) title = "Assinaturas";
+  else if (detail) {
+    const item = items.find((row) => row.id === detail.params.id);
+    if (loading || error) title = "Assinaturas";
+    else if (item) title = item.name;
+  }
   useEffect(() => {
     document.title = `${title} · AssinaRadar`;
+  }, [title]);
+  useEffect(() => {
     window.scrollTo(0, 0);
     main.current?.focus();
-  }, [location.pathname, title]);
+  }, [location.pathname]);
   return (
     <>
       <a className="skip" href="#conteudo">
