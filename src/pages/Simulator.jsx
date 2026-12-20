@@ -27,6 +27,9 @@ export default function Simulator() {
   const saved = savings(items, valid, quotes.rates),
     total = totals(items, quotes.rates);
   const filtered = active.filter((i) => matchesSearch(i, query));
+  const hidden = active.filter(
+    (item) => valid.includes(item.id) && !filtered.includes(item),
+  );
   function toggle(id) {
     setSelected((current) =>
       current.includes(id) ? current.filter((x) => x !== id) : [...current, id],
@@ -44,7 +47,7 @@ export default function Simulator() {
           featured
           label="Economia por mês"
           value={money(saved.month)}
-          detail={`${valid.length} assinatura(s) selecionada(s)`}
+          detail={valid.length === 1 ? "1 assinatura selecionada" : `${valid.length} assinaturas selecionadas`}
         />
         <StatCard
           label="Economia por ano"
@@ -113,6 +116,17 @@ export default function Simulator() {
         </Button>
       </div>
       <SearchField value={query} onChange={setQuery} />
+      {hidden.length > 0 && (
+        <Feedback>
+          A economia também inclui planos fora da busca:{" "}
+          {hidden.map((item) => item.name).join(", ")}.
+        </Feedback>
+      )}
+      {query && (
+        <Button variant="ghost" onClick={() => setQuery("")}>
+          Limpar busca
+        </Button>
+      )}
       <div className="cards simulator-cards">
         {filtered.map((item) => (
           <SubscriptionCard

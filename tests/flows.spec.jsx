@@ -78,8 +78,13 @@ it("simula planos mensal e anual, mantém seleção ao buscar e permite limpar",
   expect(screen.getByText("R$ 251,35")).toBeInTheDocument();
   await userEvent.type(screen.getByRole("searchbox"), "Notion");
   expect(screen.getAllByRole("article")[0]).toHaveTextContent(
-    "2 assinatura(s)",
+    "2 assinaturas selecionadas",
   );
+  expect(screen.getByText(/planos fora da busca/)).toHaveTextContent(/Spotify.*Duolingo/);
+  await userEvent.click(screen.getByRole("button", { name: "Limpar busca" }));
+  expect(screen.queryByText(/planos fora da busca/)).not.toBeInTheDocument();
+  expect(screen.getAllByRole("checkbox", { checked: true })).toHaveLength(2);
+  expect(screen.getByText("R$ 251,35")).toBeInTheDocument();
   await userEvent.click(screen.getByRole("button", { name: "Limpar seleção" }));
   expect(screen.getAllByRole("article")[0]).toHaveTextContent("R$ 0,00");
   expect(localStorage.getItem(key)).toBeNull();

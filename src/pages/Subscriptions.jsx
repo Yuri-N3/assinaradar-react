@@ -74,7 +74,7 @@ export default function Subscriptions() {
           </select>
         </label>
       </div>
-      <p className="result-count">
+      <p className="result-count" aria-live="polite">
         {filtered.length} de {items.length} assinaturas
       </p>
       <div className="cards">
